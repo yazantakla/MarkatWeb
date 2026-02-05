@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Gear Store | متجر أدوات الألعاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --neon-blue: #0ff;
+            --neon-red: #ff0055;
+            --neon-green: #00ff88;
+            --neon-purple: #aa00ff;
+            --dark-bg: #0a0a1a;
+            --darker-bg: #050510;
+            --card-bg: #111125;
+            --text-color: #f0f0ff;
+            --gray-text: #a0a0c0;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            direction: rtl;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الترويسة */
+        header {
+            background-color: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: var(--neon-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background-color: var(--neon-red);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* الهيرو */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 20%, rgba(255, 0, 85, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        /* المنتجات */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background-color: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: var(--neon-blue);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            cursor: grab;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-card:active {
+            cursor: grabbing;
+        }
+
+        .product-card.dragging {
+            opacity: 0.7;
+            transform: rotate(5deg);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .product-card[data-color="blue"]::before {
+            box-shadow: 0 0 30px var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .product-card[data-color="red"]::before {
+            box-shadow: 0 0 30px var(--neon-red);
+            border: 1px solid var(--neon-red);
+        }
+
+        .product-card[data-color="green"]::before {
+            box-shadow: 0 0 30px var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+
+        .product-card[data-color="purple"]::before {
+            box-shadow: 0 0 30px var(--neon-purple);
+            border: 1px solid var(--neon-purple);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image i {
+            font-size: 5rem;
+        }
+
+        .product-card[data-color="blue"] .product-image i {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .product-card[data-color="red"] .product-image i {
+            color: var(--neon-red);
+            text-shadow: 0 0 20px var(--neon-red);
+        }
+
+        .product-card[data-color="green"] .product-image i {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .product-card[data-color="purple"] .product-image i {
+            color: var(--neon-purple);
+            text-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .product-card[data-color="blue"] .product-price {
+            color: var(--neon-blue);
+        }
+
+        .product-card[data-color="red"] .product-price {
+            color: var(--neon-red);
+        }
+
+        .product-card[data-color="green"] .product-price {
+            color: var(--neon-green);
+        }
+
+        .product-card[data-color="purple"] .product-price {
+            color: var(--neon-purple);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: transparent;
+            border: 2px solid;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .product-card[data-color="blue"] .add-to-cart {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .product-card[data-color="red"] .add-to-cart {
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+        }
+
+        .product-card[data-color="green"] .add-to-cart {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .product-card[data-color="purple"] .add-to-cart {
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+        }
+
+        .add-to-cart:hover {
+            background-color: currentColor;
+            color: var(--dark-bg);
+        }
+
+        /* السلة */
+        .cart-section {
+            padding: 60px 0 100px;
+        }
+
+        .cart-container {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            min-height: 300px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .cart-container.highlight {
+            box-shadow: 0 0 30px var(--neon-green);
+            border-color: var(--neon-green);
+        }
+
+        .cart-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: var(--neon-green);
+        }
+
+        .cart-title i {
+            font-size: 2rem;
+        }
+
+        .cart-title h3 {
+            font-size: 2rem;
+        }
+
+        .cart-items {
+            min-height: 150px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 5px solid;
+        }
+
+        .cart-item[data-color="blue"] {
+            border-right-color: var(--neon-blue);
+        }
+
+        .cart-item[data-color="red"] {
+            border-right-color: var(--neon-red);
+        }
+
+        .cart-item[data-color="green"] {
+            border-right-color: var(--neon-green);
+        }
+
+        .cart-item[data-color="purple"] {
+            border-right-color: var(--neon-purple);
+        }
+
+        .cart-item-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cart-item[data-color="blue"] .cart-item-price {
+            color: var(--neon-blue);
+        }
+
+        .cart-item[data-color="red"] .cart-item-price {
+            color: var(--neon-red);
+        }
+
+        .cart-item[data-color="green"] .cart-item-price {
+            color: var(--neon-green);
+        }
+
+        .cart-item[data-color="purple"] .cart-item-price {
+            color: var(--neon-purple);
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-item:hover {
+            text-shadow: 0 0 10px var(--neon-red);
+            transform: scale(1.2);
+        }
+
+        .cart-total {
+            text-align: left;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-price {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--gray-text);
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            border: none;
+            border-radius: 10px;
+            color: var(--dark-bg);
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 50px 0 30px;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icons a:nth-child(1):hover {
+            color: var(--neon-blue);
+        }
+
+        .social-icons a:nth-child(2):hover {
+            color: var(--neon-red);
+        }
+
+        .social-icons a:nth-child(3):hover {
+            color: var(--neon-green);
+        }
+
+        .social-icons a:nth-child(4):hover {
+            color: var(--neon-purple);
+        }
+
+        .copyright {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        .drag-hint {
+            text-align: center;
+            color: var(--neon-blue);
+            margin-top: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* التأثيرات */
+        @keyframes pulse {
+            0% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.7;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* التجاوب */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-filter {
+                gap: 10px;
+            }
+
+            .category-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-gamepad"></i></div>
+                    <h1>Neon <span>Gear</span> Store</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#cart">سلة التسوق</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-count">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h2>استمتع بتجربة الألعاب بلمسة <span class="neon-text" style="color: var(--neon-blue)">نيون</span></h2>
+            <p>اكتشف أحدث أدوات الألعاب المزودة بإضاءات RGB وملحقات النيون المتطورة. كل منتج في متجرنا يتميز بتوهج نيون
+                فريد يمنحك تجربة لعب استثنائية.</p>
+            <div class="drag-hint pulse">
+                <i class="fas fa-hand-point-up"></i>
+                <span>جرب خاصية سحب المنتجات إلى سلة التسوق!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">الكل</button>
+                <button class="category-btn" data-category="headsets">السماعات</button>
+                <button class="category-btn" data-category="keyboards">لوحات المفاتيح</button>
+                <button class="category-btn" data-category="graphics">كروت الشاشة</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- سيتم إضافة المنتجات ديناميكيًا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- سلة التسوق -->
+    <section class="cart-section" id="cart">
+        <div class="container">
+            <h2 class="section-title">سلة التسوق</h2>
+
+            <div class="cart-container" id="cartContainer">
+                <div class="cart-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>عناصر سلة التسوق</h3>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>سلة التسوق فارغة. قم بسحب منتج لإضافته!</p>
+                    </div>
+                </div>
+
+                <div class="cart-total" style="display: none;">
+                    المجموع: <span class="total-price">0</span> ريال
+                </div>
+
+                <button class="checkout-btn" style="display: none;" id="checkoutBtn">إتمام الشراء</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-gamepad"></i></div>
+                    <h1>Neon <span>Gear</span> Store</h1>
+                </div>
+
+                <p>أفضل وجهة لشراء ملحقات الألعاب المضيئة بتقنية RGB والنيون</p>
+
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/yazan.takla.2025?mibextid=ZbWKwL"><i
+                            class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/yazan.tk8?igsh=c2dhNWtrdXN0d2Ft"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@yazantakla-v9z?si=4-wcEjeVnHqoMFs7"><i class="fab fa-youtube"></i></a>
+                    <a href="https://github.com/yazantakla"><i class="fab fa-github"></i></a>
+                </div>
+
+                <div class="copyright">
+                    &copy; 2026 Neon Gear Store. جميع الحقوق محفوظة.
+                    <br>
+                    &copy;المهندس يزن تقلا
+                    <p>Yazan Takla Enginer</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الصوت -->
+    <audio id="clickSound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/241/241-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="dropSound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // بيانات المنتجات
+        const products = [
+            {
+                id: 1,
+                name: "سماعات النيون الزرقاء",
+                description: "سماعات ألعاب محيطية بإضاءة RGB قابلة للتخصيص وجودة صوت استثنائية.",
+                price: 349,
+                category: "headsets",
+                color: "blue",
+                icon: "fas fa-headphones"
+            },
+            {
+                id: 2,
+                name: "لوحة مفاتيح ميكانيكية حمراء",
+                description: "لوحة مفاتيح ألعاب ميكانيكية بمفاتيح RGB وإضاءة نيون حمراء ساطعة.",
+                price: 420,
+                category: "keyboards",
+                color: "red",
+                icon: "fas fa-keyboard"
+            },
+            {
+                id: 3,
+                name: "كرت شاشة RTX 4080",
+                description: "كرت شاشة جيمينج بقوة 16GB مزود بإضاءة نيون خضراء قابلة للتحكم.",
+                price: 4899,
+                category: "graphics",
+                color: "green",
+                icon: "fas fa-microchip"
+            },
+            {
+                id: 4,
+                name: "سماعات النيون البنفسجية",
+                description: "سماعات ألعاب لاسلكية بإضاءة نيون بنفسجية وميكروفون عالي الجودة.",
+                price: 299,
+                category: "headsets",
+                color: "purple",
+                icon: "fas fa-headphones-alt"
+            },
+            {
+                id: 5,
+                name: "لوحة مفاتيح الألعاب الزرقاء",
+                description: "لوحة مفاتيح ميكانيكية بإضاءة نيون زرقاء ومفاتيح قابلة للبرمجة.",
+                price: 380,
+                category: "keyboards",
+                color: "blue",
+                icon: "fas fa-keyboard"
+            },
+            {
+                id: 6,
+                name: "كرت شاشة RX 7900 XTX",
+                description: "كرت شاشة احترافي مزود بنظام تبريد متقدم وإضاءة نيون حمراء.",
+                price: 4299,
+                category: "graphics",
+                color: "red",
+                icon: "fas fa-microchip"
+            }
+        ];
+
+        // حالة التطبيق
+        let cart = [];
+        let draggingProduct = null;
+
+        // عناصر DOM
+        const productsGrid = document.getElementById('productsGrid');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.querySelector('.cart-count');
+        const totalPriceElement = document.querySelector('.total-price');
+        const cartTotalElement = document.querySelector('.cart-total');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartContainer = document.getElementById('cartContainer');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const clickSound = document.getElementById('clickSound');
+        const dropSound = document.getElementById('dropSound');
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function () {
+            renderProducts();
+            updateCart();
+
+            // إضافة مستمعين لأزرار الفلترة
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // إزالة النشاط من جميع الأزرار
+                    categoryButtons.forEach(b => b.classList.remove('active'));
+                    // إضافة النشاط للزر المختار
+                    this.classList.add('active');
+
+                    // تصفية المنتجات حسب الفئة
+                    const category = this.getAttribute('data-category');
+                    filterProducts(category);
+                });
+            });
+
+            // إضافة مستمع لزر الشراء
+            checkoutBtn.addEventListener('click', function () {
+                if (cart.length === 0) return;
+
+                alert(`تم إتمام طلبك بنجاح! المجموع: ${calculateTotal()} ريال\nشكراً لشرائك من متجر Neon Gear!`);
+                cart = [];
+                updateCart();
+            });
+        });
+
+        // عرض المنتجات
+        function renderProducts(filteredProducts = products) {
+            productsGrid.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('data-id', product.id);
+                productCard.setAttribute('data-category', product.category);
+                productCard.setAttribute('data-color', product.color);
+                productCard.setAttribute('draggable', 'true');
+
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${product.price} ريال</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">أضف إلى السلة</button>
+                    </div>
+                `;
+
+                // إضافة مستمعات السحب والإفلات
+                productCard.addEventListener('dragstart', dragStart);
+                productCard.addEventListener('dragend', dragEnd);
+
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // تصفية المنتجات حسب الفئة
+        function filterProducts(category) {
+            if (category === 'all') {
+                renderProducts(products);
+                return;
+            }
+
+            const filteredProducts = products.filter(product => product.category === category);
+            renderProducts(filteredProducts);
+        }
+
+        // إدارة السلة
+        function addToCart(productId) {
+            // تشغيل صوت النقر
+            playClickSound();
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // التحقق إذا كان المنتج موجوداً بالفعل
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            highlightCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateCart() {
+            // تحديث عدد العناصر في السلة
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            // عرض محتويات السلة
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>سلة التسوق فارغة. قم بسحب منتج لإضافته!</p>
+                    </div>
+                `;
+                cartTotalElement.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            // عرض عناصر السلة
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.setAttribute('data-color', item.color);
+                cartItem.setAttribute('data-id', item.id);
+
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div>الكمية: ${item.quantity}</div>
+                    </div>
+                    <div class="cart-item-price">${item.price * item.quantity} ريال</div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+
+                cartItems.appendChild(cartItem);
+            });
+
+            // تحديث المجموع
+            const total = calculateTotal();
+            totalPriceElement.textContent = total;
+
+            // إظهار المجموع وزر الشراء
+            cartTotalElement.style.display = 'block';
+            checkoutBtn.style.display = 'block';
+        }
+
+        function calculateTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // إضاءة السلة عند إضافة منتج
+        function highlightCart() {
+            cartContainer.classList.add('highlight');
+            setTimeout(() => {
+                cartContainer.classList.remove('highlight');
+            }, 1000);
+        }
+
+        // تشغيل الأصوات
+        function playClickSound() {
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
+
+        function playDropSound() {
+            dropSound.currentTime = 0;
+            dropSound.play();
+        }
+
+        // وظائف السحب والإفلات
+        function dragStart(e) {
+            draggingProduct = this;
+            this.classList.add('dragging');
+
+            // تشغيل صوت النقر عند البدء بالسحب
+            playClickSound();
+
+            // إخفاء الصورة السحب الافتراضية
+            e.dataTransfer.setDragImage(new Image(), 0, 0);
+
+            // نقل بيانات المنتج
+            const productId = this.getAttribute('data-id');
+            e.dataTransfer.setData('text/plain', productId);
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function dragEnd() {
+            this.classList.remove('dragging');
+            draggingProduct = null;
+        }
+
+        // جعل السلة منطقة إفلات
+        cartContainer.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            this.style.borderColor = 'var(--neon-green)';
+        });
+
+        cartContainer.addEventListener('dragleave', function () {
+            this.style.borderColor = 'rgba(0, 255, 255, 0.2)';
+        });
+
+        cartContainer.addEventListener('drop', function (e) {
+            e.preventDefault();
+            this.style.borderColor = 'rgba(0, 255, 255, 0.2)';
+
+            const productId = e.dataTransfer.getData('text/plain');
+            if (productId) {
+                // تشغيل صوت الإفلات
+                playDropSound();
+
+                // إضافة المنتج إلى السلة
+                addToCart(parseInt(productId));
+
+                // إضافة تأثير مرئي
+                highlightCart();
+            }
+        });
+
+        // جعل المنتجات قابلة للسحب
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.classList.contains('product-card')) {
+                const productCard = e.target.closest('.product-card');
+                if (productCard) {
+                    productCard.classList.add('dragging');
+                }
+            }
+        });
+
+        document.addEventListener('dragend', function (e) {
+            if (e.target.classList.contains('product-card')) {
+                const productCard = e.target.closest('.product-card');
+                if (productCard) {
+                    productCard.classList.remove('dragging');
+                }
+            }
+        });
+
+        // الوصول للدوال من النوافذ
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+    </script>
+</body>
+
+</html>
